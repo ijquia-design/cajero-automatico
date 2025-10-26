@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cajero Automático - Menú</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 400px; }
+        h1 { text-align: center; color: #333; }
+        .welcome { text-align: center; margin-bottom: 20px; color: #666; }
+        .buttons { display: flex; flex-direction: column; gap: 10px; }
+        button { padding: 12px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #45a049; }
+        .logout { background-color: #f44336; margin-top: 20px; }
+        .logout:hover { background-color: #da190b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cajero Automático</h1>
+        <div class="welcome" th:text="'Bienvenido, ' + ${cliente.nombre}"></div>
+        <div class="buttons">
+            <form th:action="@{/saldo}" method="get">
+                <button type="submit">Consultar Saldo</button>
+            </form>
+            <form th:action="@{/retirar}" method="get">
+                <button type="submit">Retirar Dinero</button>
+            </form>
+            <form th:action="@{/transferir}" method="get">
+                <button type="submit">Transferir Dinero</button>
+            </form>
+        </div>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="logout">Cerrar Sesión</button>
+        </form>
+    </div>
+</body>
+</html>

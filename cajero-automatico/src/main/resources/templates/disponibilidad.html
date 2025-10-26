@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Disponibilidad de Billetes</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 400px; text-align: center; }
+        h1 { color: #333; }
+        .mensaje { font-size: 18px; margin: 20px 0; }
+        .success { color: green; }
+        .warning { color: orange; }
+        button { padding: 10px 20px; background-color: #2196F3; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #0b7dda; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Disponibilidad de Billetes</h1>
+        <div class="mensaje" th:classappend="${mensaje.contains('Falta') ? 'warning' : 'success'}" th:text="${mensaje}"></div>
+        <form th:action="@{/}" method="get">
+            <button type="submit">Ir al Login</button>
+        </form>
+    </div>
+</body>
+</html>
